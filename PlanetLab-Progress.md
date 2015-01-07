@@ -3,7 +3,7 @@ The idea of this wiki page is to give some insights in the progress toward deplo
 
 ## Provisioning
 
-There seem to be to Fedora versions in use: Fedora Core 8 (on PLC nodes) and Fedora 14 (on PLE nodes). Currently, provisioning is only supported for (and tested on) Fedora Core 8.
+There seem to be two Fedora versions in use: Fedora Core 8 (on PLC nodes) and Fedora 14 (on PLE nodes). The current provisioning scripts are only supported (and tested) on Fedora Core 8 nodes.
 
 To start provisioning, use the approach below. This basically boils down to installing git, cloning the repo and opening the provision directory.
 
