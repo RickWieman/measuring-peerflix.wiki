@@ -5,19 +5,16 @@ The idea of this wiki page is to give some insights in the progress toward deplo
 
 There seem to be two Fedora versions in use: Fedora Core 8 (on PLC nodes) and Fedora 14 (on PLE nodes). The current provisioning scripts are only supported (and tested) on Fedora Core 8 nodes.
 
-To start provisioning, use the approach below. This basically boils down to installing git, cloning the repo and opening the provision directory.
-
+Use the following bash script to provision the Fedora Core 8 nodes (`hosts.txt` should contain addresses of the nodes, one per line). It will download an initial provision script from a private domain that installs git, clones this repo and runs the provisioning scripts from this repo. Afterwards, these nodes will have rTorrent and peerflix installed. Note that some simple progress logging will be performed by contacting a simple php page on a private domain.
 ```
-sudo yum install -y git
-git clone git://github.com/RickWieman/measuring-peerflix.git
-cd measuring-peerflix
-git branch planetlab origin/planetlab
-git checkout planetlab
-cd provision
-chmod +x *.sh
+while read line
+do
+	echo "Calling $line to download files..."
+	ssh -n -l delft_peerflix $line 'rm -f provision.* && wget http://dev.rickw.nl/provision.sh && chmod +x provision.sh > init.log'
+	echo "Calling $line to start provisioning..."
+	ssh -n -l delft_peerflix $line 'nohup ./provision.sh < /dev/null > provision.log 2>&1 &' &
+done < hosts.txt
 ```
-
-Afterwards, you can run your preferred provisioning script.
 
 ## Some Thoughts
 This section contains some ideas for improvements on the setup of the experiment.
@@ -37,8 +34,4 @@ This way, following provisioning becomes much easier and we can easily keep trac
 * planetlab2.unl.edu - Seeder, contains only partial data at this time (I guess)
 
 ### Auto-provisioned nodes
-* planetlab4.mini.pw.edu.pl - Peerflix
-
-### Unused
-(there might be more, but they haven't really been touched)
-* onelab3.info.ucl.ac.be (Fedora 14)
+Many nodes! Refer to http://dev.rickw.nl/nodes/ for a detailed overview.
