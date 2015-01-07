@@ -1,5 +1,3 @@
-# PlanetLab Progress
-
 The idea of this wiki page is to give some insights in the progress toward deployment on PlanetLab and the experienced issues/challenges.
 
 
